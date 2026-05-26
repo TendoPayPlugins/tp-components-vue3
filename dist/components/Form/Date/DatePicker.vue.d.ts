@@ -6,6 +6,7 @@ declare const _default: import('vue').DefineComponent<{}, {
     time: boolean;
     disableDate: Function;
     placeholder: string;
+    teleport: boolean;
     v: Record<string, any>;
     inline: boolean;
     showError: boolean;
@@ -16,6 +17,7 @@ declare const _default: import('vue').DefineComponent<{}, {
         readonly time?: boolean | undefined;
         readonly disableDate?: Function | undefined;
         readonly placeholder?: string | undefined;
+        readonly teleport?: boolean | undefined;
         readonly v?: Record<string, any> | undefined;
         readonly inline?: boolean | undefined;
         readonly showError?: boolean | undefined;

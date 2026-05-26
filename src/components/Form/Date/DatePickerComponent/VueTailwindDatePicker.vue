@@ -88,6 +88,7 @@ interface Props {
     }
   }
   time: boolean
+  teleport?: boolean
   modelValue:
       | [Date, Date]
       | { start: Date | string; end: Date | string }
@@ -130,6 +131,7 @@ const props = withDefaults(defineProps<Props>(), {
     },
   }),
   time: false,
+  teleport: false,
   modelValue: () => [new Date(), new Date()],
 })
 
@@ -1516,6 +1518,26 @@ watchEffect(() => {
   })
 })
 
+const triggerRect = ref<DOMRect | null>(null)
+
+function updateTriggerRect() {
+  if (props.teleport && VtdInputRef.value) {
+    triggerRect.value = VtdInputRef.value.getBoundingClientRect()
+  }
+}
+
+const teleportWrapperStyle = computed(() => {
+  if (!props.teleport) return undefined
+  const r = triggerRect.value
+  return {
+    position: 'fixed' as const,
+    top: r ? `${r.bottom + 10}px` : '0',
+    left: r ? `${r.left}px` : '0',
+    minWidth: r ? `${r.width}px` : 'auto',
+    zIndex: 99999,
+  }
+})
+
 function getAbsoluteClass(open: boolean) {
   if (open && placement.value === null)
     placement.value = useVisibleViewport(VtdRef.value)
@@ -1552,7 +1574,7 @@ provide(setToCustomShortcutKey, setToCustomShortcut)
   <Popover v-if="!props.noInput" id="vtd" v-slot="{ open }: { open: boolean }" as="div" class="tc-relative tc-w-full">
     <PopoverOverlay v-if="props.overlay && !props.disabled" class="tc-fixed tc-inset-0 tc-bg-black tc-opacity-30" />
 
-    <PopoverButton as="label" class="tc-relative tc-block">
+    <PopoverButton as="label" class="tc-relative tc-block" @mousedown="updateTriggerRect" @click="updateTriggerRect">
       <slot :value="pickerValue" :placeholder="givenPlaceholder" :clear="clearPicker">
         <input ref="VtdInputRef" v-bind="$attrs" v-model="formattedPickerValue" type="text" class="tc-relative tc-block tc-w-full tc-min-w-[300px]"
                :disabled="props.disabled" :class="[
@@ -1584,13 +1606,15 @@ provide(setToCustomShortcutKey, setToCustomShortcut)
       </slot>
     </PopoverButton>
 
+    <Teleport to="body" :disabled="!props.teleport">
+    <div :style="teleportWrapperStyle">
     <transition enter-from-class="tc-opacity-0 tc-translate-y-3" enter-to-class="tc-opacity-100 tc-translate-y-0"
                 enter-active-class="tc-transform tc-transition tc-ease-out tc-duration-200"
                 leave-active-class="tc-transform tc-transition tc-ease-in tc-duration-150" leave-from-class="tc-opacity-100 tc-translate-y-0"
                 leave-to-class="tc-opacity-0 tc-translate-y-3">
       <PopoverPanel v-if="!props.disabled" v-slot="{ close }: { close: (ref?: Ref | HTMLElement) => void }" as="div"
-                    class="tc-relative tc-z-50">
-        <div class="tc-absolute tc-z-50 tc-top-full sm:tc-mt-2.5" :class="getAbsoluteParentClass(open)">
+                    :class="props.teleport ? '' : 'tc-relative tc-z-50'">
+        <div :class="[props.teleport ? '' : 'tc-absolute tc-z-50 tc-top-full sm:tc-mt-2.5', !props.teleport && getAbsoluteParentClass(open)]">
           <div ref="VtdRef"
                class="tc-fixed tc-inset-0 tc-z-50 tc-overflow-y-auto sm:tc-overflow-visible sm:tc-static sm:tc-z-auto tc-bg-white dark:tc-bg-vtd-secondary-800 sm:tc-rounded-lg tc-shadow-sm">
             <div
@@ -1699,6 +1723,8 @@ provide(setToCustomShortcutKey, setToCustomShortcut)
         </div>
       </PopoverPanel>
     </transition>
+    </div>
+    </Teleport>
   </Popover>
   <div v-else-if="displayDatepicker" class="tc-flex">
     <div

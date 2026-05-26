@@ -39,6 +39,7 @@ interface Props {
         };
     };
     time: boolean;
+    teleport?: boolean;
     modelValue: [Date, Date] | {
         start: Date | string;
         end: Date | string;
@@ -90,6 +91,7 @@ declare const __VLS_component: import('vue').DefineComponent<import('vue').Extra
         };
     };
     time: boolean;
+    teleport: boolean;
     modelValue: () => Date[];
 }>>, {
     clearPicker: typeof clearPicker;
@@ -136,6 +138,7 @@ declare const __VLS_component: import('vue').DefineComponent<import('vue').Extra
         };
     };
     time: boolean;
+    teleport: boolean;
     modelValue: () => Date[];
 }>>> & Readonly<{
     "onUpdate:modelValue"?: ((value: string | string[] | Dayjs[] | Record<string, string>) => any) | undefined;
@@ -190,6 +193,7 @@ declare const __VLS_component: import('vue').DefineComponent<import('vue').Extra
     autoApply: boolean;
     startFrom: Date;
     weekdaysSize: string;
+    teleport: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, ReturnType<typeof __VLS_template>>;
 export default _default;

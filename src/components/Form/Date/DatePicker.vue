@@ -42,6 +42,10 @@ const props = defineProps({
   disableDate: {
     type: Function,
     default: () => false
+  },
+  teleport: {
+    type: Boolean,
+    default: false,
   }
 })
 
@@ -86,6 +90,7 @@ watch(localValue, onInput);
     :no-input="inline"
     :placeholder="placeholder"
     :disable-date="props.disableDate"
+    :teleport="teleport"
     as-single
   />
   <span v-if="showError && v?.$invalid">
