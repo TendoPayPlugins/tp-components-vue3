@@ -1,17 +1,17 @@
 {
-  "_index-CTXvuAj_.js": {
-    "file": "index-CTXvuAj_.js",
+  "_index-lZNysA_J.js": {
+    "file": "index-lZNysA_J.js",
     "name": "index",
     "dynamicImports": [
-      "_plotly.min-Bv9GZ5wt.js"
+      "_plotly.min-CcN7FyyB.js"
     ]
   },
-  "_plotly.min-Bv9GZ5wt.js": {
-    "file": "plotly.min-Bv9GZ5wt.js",
+  "_plotly.min-CcN7FyyB.js": {
+    "file": "plotly.min-CcN7FyyB.js",
     "name": "plotly.min",
     "isDynamicEntry": true,
     "imports": [
-      "_index-CTXvuAj_.js"
+      "_index-lZNysA_J.js"
     ]
   },
   "src/index.ts": {

@@ -12,10 +12,14 @@
         /></slot>
     </a>
 
-    <AlertDialog
-      v-if="showResult"
-      :message="resultMessage"
-    />
+    <Teleport to="body">
+      <div
+        v-if="showResult"
+        class="tc-fixed tc-left-1/2 tc-top-1/2 -tc-translate-x-1/2 -tc-translate-y-1/2 tc-z-50"
+      >
+        <AlertDialog :message="resultMessage" />
+      </div>
+    </Teleport>
   </span>
 </template>
 
