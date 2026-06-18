@@ -1,12 +1,8 @@
 <script setup>
-import {watch} from "vue";
-import {Switch, SwitchGroup, SwitchLabel} from '@headlessui/vue'
+import { computed } from "vue";
+import { Switch, SwitchGroup, SwitchLabel } from '@headlessui/vue';
 
 const props = defineProps({
-  value: {
-    type: Boolean,
-    default: false,
-  },
   v: {
     type: Object,
     default: () => {
@@ -42,16 +38,18 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(["update:modelValue"]);
+const modelValue = defineModel({
+  required: false,
+  default: false,
+  type: [Boolean, Number, String]
+});
 
-const localValue = defineModel({required: false, default: null, type: [Number, String]})
-
-const onInput = () => {
-  // noinspection JSCheckFunctionSignatures
-  emit("update:modelValue", Boolean(localValue.value));
-};
-
-watch(localValue, onInput);
+const isChecked = computed({
+  get: () => Boolean(modelValue.value),
+  set: (newValue) => {
+    modelValue.value = newValue;
+  }
+});
 </script>
 
 <template>
@@ -83,22 +81,20 @@ watch(localValue, onInput);
       {{ ' ' }}
     </SwitchLabel>
     <Switch
-      v-model="localValue"
+      v-model="isChecked"
       :disabled="disabled"
       :data-test="dataTest + '-switch'"
-      :class="[localValue ? 'tc-bg-tonik-purple' : 'tc-bg-gray-300', 'tc-relative tc-inline-flex tc-h-6 tc-w-11 tc-flex-shrink-0 tc-cursor-pointer tc-rounded-full tc-border-2 tc-border-transparent tc-transition-colors tc-duration-200 tc-ease-in-out focus:tc-outline-none focus:tc-ring-2 focus:tc-ring-tonik-purple focus:tc-ring-offset-2']"
-      @click="onInput"
+      :class="[isChecked ? 'tc-bg-tonik-purple' : 'tc-bg-gray-300', 'tc-relative tc-inline-flex tc-h-6 tc-w-11 tc-flex-shrink-0 tc-cursor-pointer tc-rounded-full tc-border-2 tc-border-transparent tc-transition-colors tc-duration-200 tc-ease-in-out focus:tc-outline-none focus:tc-ring-2 focus:tc-ring-tonik-purple focus:tc-ring-offset-2']"
     >
-      <span class="sr-only">Use setting</span>
       <span
         aria-hidden="true"
-        :class="[localValue ? 'tc-translate-x-5' : 'tc-translate-x-0', 'tc-pointer-events-none tc-inline-block tc-size-5 tc-transform tc-rounded-full tc-bg-white tc-shadow tc-ring-0 tc-transition tc-duration-200 tc-ease-in-out']"
+        :class="[isChecked ? 'tc-translate-x-5' : 'tc-translate-x-0', 'tc-pointer-events-none tc-inline-block tc-size-5 tc-transform tc-rounded-full tc-bg-white tc-shadow tc-ring-0 tc-transition tc-duration-200 tc-ease-in-out']"
       />
     </Switch>
     <SwitchLabel
       v-if="enabledText"
       as="span"
-      class="tc-ml-3 tc-text-sm"
+      class="tc-ml-3 tc-text-sm tc-cursor-pointer"
     >
       <span
         :data-test="dataTest + '-enabled-text'"

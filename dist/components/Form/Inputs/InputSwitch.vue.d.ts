@@ -1,8 +1,6 @@
 declare const _default: import('vue').DefineComponent<{}, {
-    $emit: (event: "update:modelValue", ...args: any[]) => void;
     disabled: boolean;
     dataTest: string;
-    value: boolean;
     v: Record<string, any>;
     showError: boolean;
     enabledIcon: Record<string, any>;
@@ -12,7 +10,6 @@ declare const _default: import('vue').DefineComponent<{}, {
     $props: {
         readonly disabled?: boolean | undefined;
         readonly dataTest?: string | undefined;
-        readonly value?: boolean | undefined;
         readonly v?: Record<string, any> | undefined;
         readonly showError?: boolean | undefined;
         readonly enabledIcon?: Record<string, any> | undefined;

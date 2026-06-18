@@ -1585,6 +1585,10 @@ input:checked + .toggle-bg {
   width: 3.5rem;
 }
 
+.tc-w-16 {
+  width: 4rem;
+}
+
 .tc-w-2\.5 {
   width: 0.625rem;
 }
