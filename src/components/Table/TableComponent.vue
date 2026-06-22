@@ -145,14 +145,6 @@ const clickBatchAll = (value) => {
   }
 }
 
-const getPageResource = async (queryParams) => {
-  state.data = props.goPage(1)
-}
-
-if (props.goPage) {
-  getPageResource();
-}
-
 const setPage = (page) => {
   props.goPage(page)
 }
@@ -160,6 +152,7 @@ const setPage = (page) => {
 const getCurrentPage = () => {
   return state.pagination?.current_page ?? 1
 }
+
 const updateRecordById = (data) => {
   const index = state.data.findIndex(item => item.id === data.id)
   if (index !== -1) {
