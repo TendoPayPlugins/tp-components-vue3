@@ -1,17 +1,17 @@
 {
-  "_index-O2aSlAr_.js": {
-    "file": "index-O2aSlAr_.js",
+  "_index-BIUfpSOE.js": {
+    "file": "index-BIUfpSOE.js",
     "name": "index",
     "dynamicImports": [
-      "_plotly.min-BqSHGvl7.js"
+      "_plotly.min-DE90jmQw.js"
     ]
   },
-  "_plotly.min-BqSHGvl7.js": {
-    "file": "plotly.min-BqSHGvl7.js",
+  "_plotly.min-DE90jmQw.js": {
+    "file": "plotly.min-DE90jmQw.js",
     "name": "plotly.min",
     "isDynamicEntry": true,
     "imports": [
-      "_index-O2aSlAr_.js"
+      "_index-BIUfpSOE.js"
     ]
   },
   "src/index.ts": {

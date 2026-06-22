@@ -115,8 +115,9 @@ const props = defineProps({
     default: true,
   },
   goPage: {
+    required: false,
     type: Function,
-    default: () => Function(),
+    default: () => null,
   },
   showPagination: {
     type: Boolean,
@@ -148,7 +149,9 @@ const getPageResource = async (queryParams) => {
   state.data = props.goPage(1)
 }
 
-getPageResource()
+if (props.goPage) {
+  getPageResource();
+}
 
 const setPage = (page) => {
   props.goPage(page)
@@ -203,7 +206,8 @@ defineExpose({
   setData,
   getData,
   updateRecordById,
-  getCurrentPage
+  setPage,
+  getCurrentPage,
 });
 </script>
 
