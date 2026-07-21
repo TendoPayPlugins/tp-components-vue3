@@ -79,7 +79,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { ChevronDownIcon } from "@heroicons/vue/24/outline";
 
 const props = defineProps({
@@ -159,7 +159,15 @@ function setPeriod(p) {
 }
 
 // Close dropdown on outside click
-document.addEventListener("click", (e) => {
+const onDocumentClick = (e) => {
   if (!e.target.closest("[data-timepicker]")) openPart.value = null;
+};
+
+onMounted(() => {
+  document.addEventListener("click", onDocumentClick);
+});
+
+onUnmounted(() => {
+  document.removeEventListener("click", onDocumentClick);
 });
 </script>

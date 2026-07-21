@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowDownIcon } from '@heroicons/vue/24/solid/index.js';
+import { ArrowDownIcon } from '@heroicons/vue/24/solid';
 import { watch } from 'vue';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 

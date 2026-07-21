@@ -1,6 +1,4 @@
 <script setup>
-import {UserIcon,UsersIcon} from '@heroicons/vue/24/solid'
-
 const props = defineProps({
   role: {
     type: String,
