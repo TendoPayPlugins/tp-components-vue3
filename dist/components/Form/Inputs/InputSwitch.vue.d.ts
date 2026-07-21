@@ -1,21 +1,87 @@
-declare const _default: import('vue').DefineComponent<{}, {
+declare const _default: typeof __VLS_export;
+export default _default;
+declare const __VLS_export: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    enabledIcon: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    disabledIcon: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    enabledText: {
+        type: StringConstructor;
+        default: null;
+    };
+    disabledText: {
+        type: StringConstructor;
+        default: null;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<boolean>;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    "update:modelValue": (value: boolean) => any;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    enabledIcon: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    disabledIcon: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    enabledText: {
+        type: StringConstructor;
+        default: null;
+    };
+    disabledText: {
+        type: StringConstructor;
+        default: null;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<boolean>;
+    };
+}>> & Readonly<{
+    "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
+}>, {
     disabled: boolean;
-    dataTest: string;
-    v: Record<string, any>;
     showError: boolean;
+    v: Record<string, any>;
     enabledIcon: Record<string, any>;
     disabledIcon: Record<string, any>;
     enabledText: string;
     disabledText: string;
-    $props: {
-        readonly disabled?: boolean | undefined;
-        readonly dataTest?: string | undefined;
-        readonly v?: Record<string, any> | undefined;
-        readonly showError?: boolean | undefined;
-        readonly enabledIcon?: Record<string, any> | undefined;
-        readonly disabledIcon?: Record<string, any> | undefined;
-        readonly enabledText?: string | undefined;
-        readonly disabledText?: string | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-export default _default;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

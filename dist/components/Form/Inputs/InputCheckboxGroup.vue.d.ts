@@ -1,16 +1,62 @@
-declare const _default: import('vue').DefineComponent<{}, {
-    $emit: (event: "update:modelValue", ...args: any[]) => void;
-    dataTest: string;
-    options: unknown[];
-    label: string;
-    v: Record<string, any>;
-    showError: boolean;
-    $props: {
-        readonly dataTest?: string | undefined;
-        readonly options?: unknown[] | undefined;
-        readonly label?: string | undefined;
-        readonly v?: Record<string, any> | undefined;
-        readonly showError?: boolean | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    options: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    label: {
+        type: StringConstructor;
+        default: null;
+        required: false;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<unknown[] | null>;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    "update:modelValue": (value: unknown[] | null) => any;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    options: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    label: {
+        type: StringConstructor;
+        default: null;
+        required: false;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<unknown[] | null>;
+    };
+}>> & Readonly<{
+    "onUpdate:modelValue"?: ((value: unknown[] | null) => any) | undefined;
+}>, {
+    label: string;
+    showError: boolean;
+    v: Record<string, any>;
+    options: unknown[];
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

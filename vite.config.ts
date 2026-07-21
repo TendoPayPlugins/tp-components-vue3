@@ -10,7 +10,7 @@ export default defineConfig({
         setupFiles: 'src/setupTests.ts',
         includeSource: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
     },
-    plugins: [vue(), dts({outDir: 'dist', insertTypesEntry: true})],
+    plugins: [vue(), !process.env.HISTOIRE && dts({outDir: 'dist', insertTypesEntry: true})],
     build: {
         manifest: true,
         minify: true,
@@ -28,6 +28,7 @@ export default defineConfig({
             formats: ['es', 'umd'],
             name: 'TpComponentsVue3',
             fileName: 'tp-components-vue3',
+            cssFileName: 'style',
         },
     },
 })

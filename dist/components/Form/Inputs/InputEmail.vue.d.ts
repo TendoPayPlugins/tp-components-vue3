@@ -1,32 +1,105 @@
-declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, ReturnType<typeof __VLS_template>>;
+declare const _default: typeof __VLS_export;
 export default _default;
-type __VLS_WithTemplateSlots<T, S> = T & (new () => {
+declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
+type __VLS_WithSlots<T, S> = T & (new () => {
     $slots: S;
 });
-declare const __VLS_component: import('vue').DefineComponent<{}, {
-    $emit: (event: "update:modelValue", ...args: any[]) => void;
-    disabled: boolean;
-    dataTest: string;
-    label: string;
-    placeholder: string;
-    value: string;
-    v: Record<string, any>;
-    showError: boolean;
-    readonly: boolean;
-    maxLength: number;
-    $props: {
-        readonly disabled?: boolean | undefined;
-        readonly dataTest?: string | undefined;
-        readonly label?: string | undefined;
-        readonly placeholder?: string | undefined;
-        readonly value?: string | undefined;
-        readonly v?: Record<string, any> | undefined;
-        readonly showError?: boolean | undefined;
-        readonly readonly?: boolean | undefined;
-        readonly maxLength?: number | undefined;
+declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    label: {
+        type: StringConstructor;
+        default: null;
     };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-declare function __VLS_template(): {
-    info?(_: {}): any;
-    success?(_: {}): any;
+    value: {
+        type: StringConstructor;
+        default: null;
+    };
+    readonly: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
+    maxLength: {
+        type: NumberConstructor;
+        default: null;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => null;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    modelValue: {
+        type: import('vue').PropType<string | null>;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    "update:modelValue": (value: string | null) => any;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    label: {
+        type: StringConstructor;
+        default: null;
+    };
+    value: {
+        type: StringConstructor;
+        default: null;
+    };
+    readonly: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
+    maxLength: {
+        type: NumberConstructor;
+        default: null;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => null;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    modelValue: {
+        type: import('vue').PropType<string | null>;
+    };
+}>> & Readonly<{
+    "onUpdate:modelValue"?: ((value: string | null) => any) | undefined;
+}>, {
+    label: string;
+    readonly: boolean;
+    placeholder: string;
+    disabled: boolean;
+    showError: boolean;
+    v: Record<string, any>;
+    value: string;
+    maxLength: number;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+type __VLS_Slots = {
+    info?: ((props: {}) => any) | undefined;
+} & {
+    success?: ((props: {}) => any) | undefined;
 };

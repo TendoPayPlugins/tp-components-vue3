@@ -1,9 +1,24 @@
-declare const _default: import('vue').DefineComponent<{}, {
+declare const _default: typeof __VLS_export;
+export default _default;
+declare const __VLS_export: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    tabs: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    active: {
+        type: StringConstructor;
+        default: null;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    tabs: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    active: {
+        type: StringConstructor;
+        default: null;
+    };
+}>> & Readonly<{}>, {
     active: string;
     tabs: unknown[];
-    $props: {
-        readonly active?: string | undefined;
-        readonly tabs?: unknown[] | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-export default _default;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

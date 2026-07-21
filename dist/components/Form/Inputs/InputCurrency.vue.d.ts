@@ -1,33 +1,116 @@
-declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, ReturnType<typeof __VLS_template>>;
+declare const _default: typeof __VLS_export;
 export default _default;
-type __VLS_WithTemplateSlots<T, S> = T & (new () => {
+declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
+type __VLS_WithSlots<T, S> = T & (new () => {
     $slots: S;
 });
-declare const __VLS_component: import('vue').DefineComponent<{}, {
-    $emit: (event: "update:modelValue", ...args: any[]) => void;
-    disabled: boolean;
-    dataTest: string;
+declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    currency: {
+        type: StringConstructor;
+        default: string;
+    };
+    label: {
+        type: StringConstructor;
+        required: false;
+        default: null;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    placeholder: {
+        type: StringConstructor;
+        required: false;
+        default: null;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    min: {
+        type: NumberConstructor;
+        default: null;
+    };
+    max: {
+        type: NumberConstructor;
+        default: null;
+    };
+    step: {
+        type: NumberConstructor;
+        default: number;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<string | null>;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    "update:modelValue": (value: string | null) => any;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    currency: {
+        type: StringConstructor;
+        default: string;
+    };
+    label: {
+        type: StringConstructor;
+        required: false;
+        default: null;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    placeholder: {
+        type: StringConstructor;
+        required: false;
+        default: null;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    min: {
+        type: NumberConstructor;
+        default: null;
+    };
+    max: {
+        type: NumberConstructor;
+        default: null;
+    };
+    step: {
+        type: NumberConstructor;
+        default: number;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<string | null>;
+    };
+}>> & Readonly<{
+    "onUpdate:modelValue"?: ((value: string | null) => any) | undefined;
+}>, {
     label: string;
     placeholder: string;
     min: number;
-    v: Record<string, any>;
-    showError: boolean;
-    currency: string;
     max: number;
     step: number;
-    $props: {
-        readonly disabled?: boolean | undefined;
-        readonly dataTest?: string | undefined;
-        readonly label?: string | undefined;
-        readonly placeholder?: string | undefined;
-        readonly min?: number | undefined;
-        readonly v?: Record<string, any> | undefined;
-        readonly showError?: boolean | undefined;
-        readonly currency?: string | undefined;
-        readonly max?: number | undefined;
-        readonly step?: number | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-declare function __VLS_template(): {
-    label?(_: {}): any;
+    disabled: boolean;
+    showError: boolean;
+    v: Record<string, any>;
+    currency: string;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+type __VLS_Slots = {
+    label?: ((props: {}) => any) | undefined;
 };

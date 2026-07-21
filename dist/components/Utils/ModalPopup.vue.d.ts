@@ -1,29 +1,79 @@
-declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, ReturnType<typeof __VLS_template>>;
+declare const _default: typeof __VLS_export;
 export default _default;
-type __VLS_WithTemplateSlots<T, S> = T & (new () => {
+declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
+type __VLS_WithSlots<T, S> = T & (new () => {
     $slots: S;
 });
-declare const __VLS_component: import('vue').DefineComponent<{}, {
-    $emit: (event: "close" | "save", ...args: any[]) => void;
+declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    scrollable: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    buttons: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    closeOutside: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    backdrop: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    size: {
+        type: StringConstructor;
+        default: string;
+    };
+    zindex: {
+        type: NumberConstructor;
+        default: number;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    close: (...args: any[]) => void;
+    save: (...args: any[]) => void;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    scrollable: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    buttons: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    closeOutside: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    backdrop: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    size: {
+        type: StringConstructor;
+        default: string;
+    };
+    zindex: {
+        type: NumberConstructor;
+        default: number;
+    };
+}>> & Readonly<{
+    onClose?: ((...args: any[]) => any) | undefined;
+    onSave?: ((...args: any[]) => any) | undefined;
+}>, {
     size: string;
     scrollable: boolean;
     buttons: boolean;
     closeOutside: boolean;
     backdrop: boolean;
     zindex: number;
-    $props: {
-        readonly size?: string | undefined;
-        readonly scrollable?: boolean | undefined;
-        readonly buttons?: boolean | undefined;
-        readonly closeOutside?: boolean | undefined;
-        readonly backdrop?: boolean | undefined;
-        readonly zindex?: number | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-declare function __VLS_template(): {
-    title?(_: {}): any;
-    content?(_: {}): any;
-    buttons?(_: {
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+type __VLS_Slots = {
+    title?: ((props: {}) => any) | undefined;
+} & {
+    content?: ((props: {}) => any) | undefined;
+} & {
+    buttons?: ((props: {
         class: string;
-    }): any;
+    }) => any) | undefined;
 };

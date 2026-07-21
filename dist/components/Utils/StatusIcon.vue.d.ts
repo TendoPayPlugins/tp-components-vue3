@@ -1,7 +1,15 @@
-declare const _default: import('vue').DefineComponent<{}, {
-    status: string;
-    $props: {
-        readonly status?: string | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    status: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    status: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    status: string;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

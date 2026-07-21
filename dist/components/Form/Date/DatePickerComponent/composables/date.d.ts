@@ -1,6 +1,5 @@
 import { Dayjs } from 'dayjs';
 import { DatePickerDay } from '../types';
-
 export default function useDate(): {
     usePreviousDate: (date: Dayjs) => Dayjs[];
     useCurrentDate: (date: Dayjs) => Dayjs[];
