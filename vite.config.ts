@@ -10,24 +10,29 @@ export default defineConfig({
         setupFiles: 'src/setupTests.ts',
         includeSource: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
     },
-    plugins: [vue(), dts({outDir: 'dist', insertTypesEntry: true})],
+    plugins: [vue(), !process.env.HISTOIRE && dts({outDir: 'dist', insertTypesEntry: true})],
     build: {
-        manifest: true,
         minify: true,
         reportCompressedSize: true,
         rollupOptions: {
-            external: ['vue'],
-            output: {
-                globals: {
-                    vue: 'Vue',
-                },
-            },
+            // Shared runtime deps stay external (peerDependencies) so the
+            // consumer bundles a single copy; subpath regexes cover
+            // dayjs/plugin/* and @heroicons/vue/24/* style imports.
+            external: [
+                'vue',
+                'dayjs',
+                /^dayjs\//,
+                '@headlessui/vue',
+                /^@heroicons\/vue\//,
+                'plotly.js-dist-min',
+            ],
         },
         lib: {
             entry: resolve(__dirname, 'src/index.ts'),
-            formats: ['es', 'umd'],
+            formats: ['es'],
             name: 'TpComponentsVue3',
             fileName: 'tp-components-vue3',
+            cssFileName: 'style',
         },
     },
 })

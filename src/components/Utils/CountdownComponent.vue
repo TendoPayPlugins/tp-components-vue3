@@ -24,7 +24,7 @@
 <script setup>
 import { ref, onBeforeUnmount, watch } from 'vue'
 import { PlayIcon, PauseIcon, ArrowPathIcon } from '@heroicons/vue/20/solid'
-import { FormButton } from 'tp-components-vue3'
+import FormButton from '../Form/Buttons/FormButton.vue'
 
 const props = defineProps({
   seconds: {

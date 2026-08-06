@@ -7,6 +7,7 @@ import {
 } from '@headlessui/vue'
 import type { Dayjs } from 'dayjs'
 import dayjs from 'dayjs'
+import utc from 'dayjs/plugin/utc'
 import timezone from 'dayjs/plugin/timezone'
 import localeData from 'dayjs/plugin/localeData'
 import localizedFormat from 'dayjs/plugin/localizedFormat'
@@ -169,6 +170,7 @@ dayjs.extend(isToday)
 dayjs.extend(isBetween)
 dayjs.extend(duration)
 dayjs.extend(weekOfYear)
+dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.tz.setDefault("Asia/Manila");
 

@@ -1,26 +1,105 @@
-declare const _default: import('vue').DefineComponent<{}, {
-    $emit: (event: "input" | "update:modelValue", ...args: any[]) => void;
-    disabled: boolean;
-    dataTest: string;
+declare const _default: typeof __VLS_export;
+export default _default;
+declare const __VLS_export: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
+    label: {
+        type: StringConstructor;
+        default: () => null;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    inline: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    time: {
+        type: BooleanConstructor;
+        default: () => boolean;
+    };
+    disableDate: {
+        type: FunctionConstructor;
+        default: () => boolean;
+    };
+    teleport: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<unknown[]>;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    "update:modelValue": (value: unknown[]) => any;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
+    label: {
+        type: StringConstructor;
+        default: () => null;
+    };
+    v: {
+        type: ObjectConstructor;
+        default: () => void;
+    };
+    inline: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    showError: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    time: {
+        type: BooleanConstructor;
+        default: () => boolean;
+    };
+    disableDate: {
+        type: FunctionConstructor;
+        default: () => boolean;
+    };
+    teleport: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    modelValue: {
+        type: import('vue').PropType<unknown[]>;
+    };
+}>> & Readonly<{
+    "onUpdate:modelValue"?: ((value: unknown[]) => any) | undefined;
+}>, {
     label: string;
+    placeholder: string;
+    disabled: boolean;
+    showError: boolean;
+    v: Record<string, any>;
     time: boolean;
     disableDate: Function;
-    placeholder: string;
     teleport: boolean;
-    v: Record<string, any>;
     inline: boolean;
-    showError: boolean;
-    $props: {
-        readonly disabled?: boolean | undefined;
-        readonly dataTest?: string | undefined;
-        readonly label?: string | undefined;
-        readonly time?: boolean | undefined;
-        readonly disableDate?: Function | undefined;
-        readonly placeholder?: string | undefined;
-        readonly teleport?: boolean | undefined;
-        readonly v?: Record<string, any> | undefined;
-        readonly inline?: boolean | undefined;
-        readonly showError?: boolean | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-export default _default;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

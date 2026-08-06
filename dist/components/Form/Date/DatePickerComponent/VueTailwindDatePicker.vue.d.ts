@@ -1,5 +1,4 @@
 import { Dayjs } from 'dayjs';
-
 interface Props {
     noInput?: boolean;
     overlay?: boolean;
@@ -49,98 +48,32 @@ interface Props {
     } | string;
 }
 declare function clearPicker(): void;
-declare function __VLS_template(): {
-    default?(_: {
-        value: string;
-        placeholder: string;
-        clear: typeof clearPicker;
-    }): any;
-    inputIcon?(_: {
-        value: string;
-    }): any;
+declare var __VLS_22: {
+    value: string;
+    placeholder: string;
+    clear: typeof clearPicker;
+}, __VLS_24: {
+    value: string;
 };
-declare const __VLS_component: import('vue').DefineComponent<import('vue').ExtractPropTypes<__VLS_WithDefaults<__VLS_TypePropsToRuntimeProps<Props>, {
-    placeholder: string;
-    i18n: string;
-    inputClasses: string;
-    disabled: boolean;
-    disableInRange: boolean;
-    disableDate: boolean;
-    autoApply: boolean;
-    shortcuts: boolean;
-    separator: string;
-    formatter: () => {
-        date: string;
-        month: string;
-        preview: string;
-    };
-    startFrom: () => Date;
-    weekdaysSize: string;
-    weekNumber: boolean;
-    options: () => {
-        shortcuts: {
-            today: string;
-            yesterday: string;
-            past: (period: any) => string;
-            currentMonth: string;
-            pastMonth: string;
-        };
-        footer: {
-            apply: string;
-            cancel: string;
-        };
-    };
-    time: boolean;
-    teleport: boolean;
-    modelValue: () => Date[];
-}>>, {
+type __VLS_Slots = {} & {
+    default?: (props: typeof __VLS_22) => any;
+} & {
+    inputIcon?: (props: typeof __VLS_24) => any;
+};
+declare const __VLS_base: import('vue').DefineComponent<Props, {
     clearPicker: typeof clearPicker;
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
-    "update:modelValue": (value: string | string[] | Dayjs[] | Record<string, string>) => void;
-    selectMonth: (value: Dayjs) => void;
-    selectYear: (value: Dayjs) => void;
-    selectTime: (value: Dayjs) => void;
-    selectRightMonth: (value: Dayjs) => void;
-    selectRightYear: (value: Dayjs) => void;
-    clickPrev: (value: Dayjs) => void;
-    clickNext: (value: Dayjs) => void;
-    clickRightPrev: (value: Dayjs) => void;
-    clickRightNext: (value: Dayjs) => void;
-}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<__VLS_WithDefaults<__VLS_TypePropsToRuntimeProps<Props>, {
-    placeholder: string;
-    i18n: string;
-    inputClasses: string;
-    disabled: boolean;
-    disableInRange: boolean;
-    disableDate: boolean;
-    autoApply: boolean;
-    shortcuts: boolean;
-    separator: string;
-    formatter: () => {
-        date: string;
-        month: string;
-        preview: string;
-    };
-    startFrom: () => Date;
-    weekdaysSize: string;
-    weekNumber: boolean;
-    options: () => {
-        shortcuts: {
-            today: string;
-            yesterday: string;
-            past: (period: any) => string;
-            currentMonth: string;
-            pastMonth: string;
-        };
-        footer: {
-            apply: string;
-            cancel: string;
-        };
-    };
-    time: boolean;
-    teleport: boolean;
-    modelValue: () => Date[];
-}>>> & Readonly<{
+}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {} & {
+    "update:modelValue": (value: string | string[] | Dayjs[] | Record<string, string>) => any;
+    selectMonth: (value: Dayjs) => any;
+    selectYear: (value: Dayjs) => any;
+    selectTime: (value: Dayjs) => any;
+    selectRightMonth: (value: Dayjs) => any;
+    selectRightYear: (value: Dayjs) => any;
+    clickPrev: (value: Dayjs) => any;
+    clickNext: (value: Dayjs) => any;
+    clickRightPrev: (value: Dayjs) => any;
+    clickRightNext: (value: Dayjs) => any;
+}, string, import('vue').PublicProps, Readonly<Props> & Readonly<{
     "onUpdate:modelValue"?: ((value: string | string[] | Dayjs[] | Record<string, string>) => any) | undefined;
     onSelectMonth?: ((value: Dayjs) => any) | undefined;
     onSelectYear?: ((value: Dayjs) => any) | undefined;
@@ -152,6 +85,14 @@ declare const __VLS_component: import('vue').DefineComponent<import('vue').Extra
     onClickRightPrev?: ((value: Dayjs) => any) | undefined;
     onClickRightNext?: ((value: Dayjs) => any) | undefined;
 }>, {
+    modelValue: [Date, Date] | {
+        start: Date | string;
+        end: Date | string;
+    } | {
+        startDate: Date | string;
+        endDate: Date | string;
+    } | string;
+    placeholder: string;
     disabled: boolean;
     options: {
         shortcuts: {
@@ -180,41 +121,17 @@ declare const __VLS_component: import('vue').DefineComponent<import('vue').Extra
         preview: string;
     };
     separator: string;
-    modelValue: [Date, Date] | {
-        start: Date | string;
-        end: Date | string;
-    } | {
-        startDate: Date | string;
-        endDate: Date | string;
-    } | string;
-    placeholder: string;
     inputClasses: string;
     disableInRange: boolean;
     autoApply: boolean;
     startFrom: Date;
     weekdaysSize: string;
     teleport: boolean;
-}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, ReturnType<typeof __VLS_template>>;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
+declare const _default: typeof __VLS_export;
 export default _default;
-type __VLS_NonUndefinedable<T> = T extends undefined ? never : T;
-type __VLS_TypePropsToRuntimeProps<T> = {
-    [K in keyof T]-?: {} extends Pick<T, K> ? {
-        type: import('vue').PropType<__VLS_NonUndefinedable<T[K]>>;
-    } : {
-        type: import('vue').PropType<T[K]>;
-        required: true;
-    };
-};
-type __VLS_WithDefaults<P, D> = {
-    [K in keyof Pick<P, keyof P>]: K extends keyof D ? __VLS_Prettify<P[K] & {
-        default: D[K];
-    }> : P[K];
-};
-type __VLS_Prettify<T> = {
-    [K in keyof T]: T[K];
-} & {};
-type __VLS_WithTemplateSlots<T, S> = T & {
+type __VLS_WithSlots<T, S> = T & {
     new (): {
         $slots: S;
     };

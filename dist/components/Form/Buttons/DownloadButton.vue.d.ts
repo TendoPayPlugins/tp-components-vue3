@@ -1,25 +1,71 @@
-declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, ReturnType<typeof __VLS_template>>;
+declare const _default: typeof __VLS_export;
 export default _default;
-type __VLS_WithTemplateSlots<T, S> = T & (new () => {
+declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
+type __VLS_WithSlots<T, S> = T & (new () => {
     $slots: S;
 });
-declare const __VLS_component: import('vue').DefineComponent<{}, {
-    $emit: (event: "download" | "asyncDone", ...args: any[]) => void;
+declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    data: {
+        new (blobParts?: BlobPart[], options?: BlobPropertyBag): Blob;
+        prototype: Blob;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    filename: {
+        type: StringConstructor;
+        default: string;
+    };
+    async: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    options: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    download: (...args: any[]) => void;
+    asyncDone: (...args: any[]) => void;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    data: {
+        new (blobParts?: BlobPart[], options?: BlobPropertyBag): Blob;
+        prototype: Blob;
+    };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    filename: {
+        type: StringConstructor;
+        default: string;
+    };
+    async: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    options: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+}>> & Readonly<{
+    onDownload?: ((...args: any[]) => any) | undefined;
+    onAsyncDone?: ((...args: any[]) => any) | undefined;
+}>, {
     disabled: boolean;
+    options: unknown[];
     filename: string;
     async: boolean;
-    dataTest: string;
-    options: unknown[];
-    data?: Blob | undefined;
-    $props: {
-        readonly disabled?: boolean | undefined;
-        readonly filename?: string | undefined;
-        readonly async?: boolean | undefined;
-        readonly dataTest?: string | undefined;
-        readonly options?: unknown[] | undefined;
-        readonly data?: Blob | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-declare function __VLS_template(): {
-    text?(_: {}): any;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+type __VLS_Slots = {
+    text?: ((props: {}) => any) | undefined;
 };

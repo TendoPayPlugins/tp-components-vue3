@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue'
-import { logEvent } from 'histoire'
+import { logEvent } from 'histoire/client'
 import FormButton from '../../../components/Form/Buttons/FormButton.vue'
 
 const state = reactive({

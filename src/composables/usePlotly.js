@@ -1,4 +1,4 @@
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 
 export function usePlotly(props) {
     const plotlyInstance = ref(null)
@@ -56,6 +56,12 @@ export function usePlotly(props) {
         },
         { deep: true }
     )
+
+    onUnmounted(() => {
+        if (Plotly) {
+            Plotly.purge(props.id)
+        }
+    })
 
     return {
         drawPlot,

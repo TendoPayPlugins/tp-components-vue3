@@ -1,16 +1,56 @@
-declare const _default: import('vue').DefineComponent<{}, {
-    $emit: (event: "copy", ...args: any[]) => void;
-    dataTest: string;
+declare const _default: typeof __VLS_export;
+export default _default;
+declare const __VLS_export: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    value: {
+        type: StringConstructor;
+        default: string;
+    };
+    hide: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    label: {
+        type: StringConstructor;
+        default: null;
+        required: false;
+    };
+    resultMessage: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    copy: (...args: any[]) => void;
+}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    value: {
+        type: StringConstructor;
+        default: string;
+    };
+    hide: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    dataTest: {
+        type: StringConstructor;
+        required: true;
+    };
+    label: {
+        type: StringConstructor;
+        default: null;
+        required: false;
+    };
+    resultMessage: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{
+    onCopy?: ((...args: any[]) => any) | undefined;
+}>, {
     label: string;
     value: string;
     hide: boolean;
     resultMessage: string;
-    $props: {
-        readonly dataTest?: string | undefined;
-        readonly label?: string | undefined;
-        readonly value?: string | undefined;
-        readonly hide?: boolean | undefined;
-        readonly resultMessage?: string | undefined;
-    };
-}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
-export default _default;
+}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
